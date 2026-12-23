@@ -12,6 +12,12 @@ from pathlib import Path
 PAGES_DIRNAME = "pages"
 REPORT_FILENAME = "insecure-tree.html"
 INDEX_FILENAME = "index.html"
+SITEMAP_FILENAME = "sitemap.xml"
+SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://matthewdeanmartin.github.io/insecure_tree/</loc></url>
+</urlset>
+"""
 
 
 def _repo_root() -> Path:
@@ -60,6 +66,7 @@ def build_pages_report() -> Path:
         _run_self_scan(repo_root, scan_output_dir)
         shutil.copy2(scan_output_dir / REPORT_FILENAME, site_dir / INDEX_FILENAME)
         (site_dir / ".nojekyll").write_text("", encoding="utf-8")
+        (site_dir / SITEMAP_FILENAME).write_text(SITEMAP, encoding="utf-8", newline="\n")
 
         if pages_dir.exists():
             shutil.rmtree(pages_dir)
