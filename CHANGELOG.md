@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - History-scrub script for accidentally-committed report directories
 - Focus on pull_request_target events
 - Ergonomics improvements
+- Python 3.15 support.
 
 ### Fixed
 - Fix pip install: drop --user flag that breaks in virtualenvs
